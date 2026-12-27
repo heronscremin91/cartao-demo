@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Página reservada</title>
+<style>html,body{height:100%;margin:0;background:#0b0b0c;color:#fff;font:700 22px/1.2 Sora,system-ui,sans-serif}body{display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:0 24px;box-sizing:border-box}svg{width:180px}.w{animation:p 1s infinite}.y{animation-delay:.18s}@keyframes p{0%,100%{opacity:.15}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.w{animation:none}}</style></head>
+<body><svg viewBox="0 0 180 150" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="66" cy="24" r="16" stroke="#8d9088" stroke-width="6"/><rect x="26" y="42" width="80" height="96" rx="26" fill="#1c1d20" stroke="#55575c" stroke-width="2"/><circle cx="62" cy="91" r="17" stroke="#c8ff00" stroke-width="10"/><path class="w" d="M122 70a34 34 0 0 1 0 42" stroke="#c8ff00" stroke-width="8"/><path class="w y" d="M142 54a60 60 0 0 1 0 74" stroke="#c8ff00" stroke-width="8"/></svg><div id="m" role="status">Encostou, conectou.</div><script>
+window.__t0=performance.now();
+(async()=>{const m=document.getElementById('m'),G="",h=location.hash.slice(1);
+ let k=/^[\w-]{22}$/.test(h)?h:'';if(!k&&G)try{k=localStorage.getItem(G)||''}catch(e){}
+ if(!k){m.textContent='Este link está incompleto. Confira se você copiou o endereço inteiro.';return}
+ try{const z='DecompressionStream' in self;const r=await fetch(z?'z.bin':'p.bin',{cache:'no-cache'});if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+  const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
+  const t=z?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(d);
+  if(G)try{localStorage.setItem(G,k)}catch(e){}
+  document.open();document.write(t);document.close();
+ }catch(e){m.textContent='Não foi possível abrir. Confira a internet e tente de novo.'}
+})()</script></body></html>
